@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nova AI Assistant</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .chat-container{
+      width:95%;
+      max-width:500px;
+      height:90vh;
+      background:#1e293b;
+      border-radius:20px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .header{
+      background:#2563eb;
+      padding:15px;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .chat-box{
+      flex:1;
+      padding:15px;
+      overflow-y:auto;
+    }
+
+    .message{
+      margin:10px 0;
+      padding:12px;
+      border-radius:12px;
+      max-width:80%;
+      line-height:1.5;
+    }
+
+    .user{
+      background:#2563eb;
+      margin-left:auto;
+    }
+
+    .bot{
+      background:#334155;
+    }
+
+    .input-area{
+      display:flex;
+      padding:10px;
+      background:#0f172a;
+    }
+
+    .input-area input{
+      flex:1;
+      padding:12px;
+      border:none;
+      outline:none;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    .input-area button{
+      margin-left:10px;
+      padding:12px 18px;
+      border:none;
+      border-radius:10px;
+      background:#2563eb;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .input-area button:hover{
+      background:#1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+
+    <div class="header">
+      Nova AI Assistant
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="message bot">
+        Hello 👋 I am your AI Assistant. Ask me anything.
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type your message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+
+    function sendMessage() {
+
+      const input = document.getElementById("userInput");
+      const text = input.value.trim();
+
+      if(text === "") return;
+
+      // User Message
+      const userMessage = document.createElement("div");
+      userMessage.className = "message user";
+      userMessage.innerText = text;
+      chatBox.appendChild(userMessage);
+
+      // AI Reply
+      const botMessage = document.createElement("div");
+      botMessage.className = "message bot";
+
+      let reply = getBotReply(text);
+
+      setTimeout(() => {
+        botMessage.innerText = reply;
+        chatBox.appendChild(botMessage);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 500);
+
+      input.value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotReply(message){
+
+      message = message.toLowerCase();
+
+      if(message.includes("hello")){
+        return "Hello 👋 How can I help you?";
+      }
+
+      else if(message.includes("who are you")){
+        return "I am Nova AI Assistant created using HTML CSS and JavaScript.";
+      }
+
+      else if(message.includes("how are you")){
+        return "I am working perfectly 🚀";
+      }
+
+      else if(message.includes("bye")){
+        return "Goodbye 👋 Have a great day!";
+      }
+
+      else{
+        return "I understand your message: " + message;
+      }
+    }
+  </script>
+
+</body>
+  </html>
